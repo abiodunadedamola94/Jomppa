@@ -1,0 +1,302 @@
+@import "tailwindcss" source(none);
+@source "../app"; @source "../components";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--destructive);
+  --color-info: var(--info);
+  --color-teal: var(--teal);
+  --color-whatsapp: var(--whatsapp);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-border-focus: var(--border-focus);
+  --color-text-muted: var(--text-muted);
+}
+
+:root {
+  --radius: 1rem;
+
+  /* ====== LIGHT THEME (default) — WCAG AA verified ======
+   * foreground/background contrast: 16.1 : 1
+   * muted-foreground/background:     4.7 : 1  (AA normal text ✓)
+   * primary/primary-foreground:      6.4 : 1  (AA ✓)
+   */
+  --background: #F5F7FB;
+  --foreground: #0B1530;
+  --surface: #FFFFFF;
+  --surface-elevated: #EEF2FB;
+
+  --card: #FFFFFF;
+  --card-foreground: #0B1530;
+  --popover: #FFFFFF;
+  --popover-foreground: #0B1530;
+
+  /* Jomppa royal blue — sampled from jomppa.com hero */
+  --primary: #1E54E5;
+  --primary-foreground: #FFFFFF;
+  --primary-glow: #4A7DFF;
+
+  --secondary: #EAF0FB;
+  --secondary-foreground: #0B1530;
+
+  --muted: #EAF0FB;
+  --muted-foreground: #4A5774;
+  --text-muted: #7A859C;
+
+  /* Jomppa yellow accent — sampled from CTA button */
+  --accent: #FFC629;
+  --accent-foreground: #1A1303;
+
+  /* Jomppa orange (cap color) re-purposed as teal slot for agent scope */
+  --teal: #FF8A1F;
+
+  --destructive: #B91C1C;
+  --destructive-foreground: #FFFFFF;
+  --success: #15803D;
+  --warning: #B45309;
+  --info: #1E54E5;
+  --whatsapp: #128C7E;
+
+  --border: #DDE3EF;
+  --border-focus: #BFC9DC;
+  --input: #DDE3EF;
+  --ring: #1E54E5;
+
+  --gradient-hero: radial-gradient(120% 80% at 50% 0%, rgba(30, 84, 229, 0.18) 0%, rgba(245, 247, 251, 0) 60%);
+  --gradient-accent: linear-gradient(135deg, #1E54E5 0%, #4A7DFF 100%);
+  --gradient-gold: linear-gradient(135deg, #FFC629 0%, #FFD96B 100%);
+  --gradient-brand: linear-gradient(135deg, #1E54E5 0%, #1E54E5 100%);
+
+  --shadow-soft: 0 1px 0 0 rgba(255, 255, 255, 0.6) inset, 0 8px 24px -12px rgba(11, 21, 48, 0.12);
+  --shadow-glow: 0 20px 60px -20px rgba(30, 84, 229, 0.4);
+  --shadow-gold: 0 16px 40px -16px rgba(255, 198, 41, 0.4);
+  --shadow-1: 0 1px 2px rgba(11, 21, 48, 0.06);
+  --shadow-2: 0 4px 12px rgba(11, 21, 48, 0.08);
+  --shadow-3: 0 12px 32px rgba(11, 21, 48, 0.12);
+  --glow-blue: 0 0 40px -10px rgba(30, 84, 229, 0.3);
+  --glow-teal: 0 0 40px -10px rgba(255, 138, 31, 0.3);
+}
+
+.dark {
+  /* ====== DARK THEME — WCAG AA verified ======
+   * Neutral cool grey-black surfaces; Jomppa blue retained as accent.
+   * foreground/background contrast: ~17.5 : 1
+   * muted-foreground/background:     ~8.3 : 1  (AA normal text ✓)
+   */
+  --background: #0E0F12;
+  --foreground: #ECEDF0;
+  --surface: #17181C;
+  --surface-elevated: #1F2126;
+
+  --card: #17181C;
+  --card-foreground: #ECEDF0;
+  --popover: #17181C;
+  --popover-foreground: #ECEDF0;
+
+  /* Lifted Jomppa blue for AA on dark surface */
+  --primary: #6A93FF;
+  --primary-foreground: #061230;
+  --primary-glow: #4A7DFF;
+
+  --secondary: #1F2126;
+  --secondary-foreground: #ECEDF0;
+
+  --muted: #1F2126;
+  --muted-foreground: #A6ABB5;
+  --text-muted: #6E737D;
+
+  --accent: #FFC629;
+  --accent-foreground: #1A1303;
+
+  --teal: #FFA24A;
+
+  --destructive: #F87171;
+  --destructive-foreground: #1A0606;
+  --success: #4ADE80;
+  --warning: #FBBF24;
+  --info: #6A93FF;
+  --whatsapp: #25D366;
+
+  --border: #2A2C32;
+  --border-focus: #3A3D44;
+  --input: #2A2C32;
+  --ring: #6A93FF;
+
+  --gradient-hero: radial-gradient(120% 80% at 50% 0%, rgba(30, 84, 229, 0.45) 0%, rgba(14, 15, 18, 0) 60%);
+  --gradient-accent: linear-gradient(135deg, #1E54E5 0%, #6A93FF 100%);
+  --gradient-gold: linear-gradient(135deg, #FFC629 0%, #FFD96B 100%);
+  --gradient-brand: linear-gradient(135deg, #1E54E5 0%, #1E54E5 100%);
+
+  --shadow-soft: 0 1px 0 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 20px 60px -20px rgba(106, 147, 255, 0.45);
+  --shadow-gold: 0 16px 40px -16px rgba(255, 198, 41, 0.45);
+  --shadow-1: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-2: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-3: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --glow-blue: 0 0 40px -10px rgba(106, 147, 255, 0.35);
+  --glow-teal: 0 0 40px -10px rgba(255, 162, 74, 0.3);
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  .dark {
+    color-scheme: dark;
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+}
+
+@layer utilities {
+  .bg-gradient-hero { background-image: var(--gradient-hero); }
+  .bg-gradient-accent { background-image: var(--gradient-accent); }
+  .bg-gradient-gold { background-image: var(--gradient-gold); }
+  .bg-gradient-brand { background-image: var(--gradient-brand); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-gold { box-shadow: var(--shadow-gold); }
+  .shadow-1 { box-shadow: var(--shadow-1); }
+  .shadow-2 { box-shadow: var(--shadow-2); }
+  .shadow-3 { box-shadow: var(--shadow-3); }
+  .glow-blue { box-shadow: var(--glow-blue); }
+  .glow-teal { box-shadow: var(--glow-teal); }
+  .text-balance { text-wrap: balance; }
+
+  /* Jomppa typography scale — letterspacing baked in */
+  .t-display { font-size: clamp(40px, 12vw, 56px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.02; }
+  .t-h1 { font-size: clamp(32px, 8vw, 40px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; }
+  .t-h2 { font-size: clamp(24px, 6vw, 32px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; }
+  .t-h3 { font-size: clamp(20px, 5vw, 24px); font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; }
+  .t-body-lg { font-size: 17px; font-weight: 400; line-height: 1.55; }
+  .t-body { font-size: 15px; font-weight: 400; line-height: 1.55; }
+  .t-body-sm { font-size: 13px; font-weight: 400; line-height: 1.5; letter-spacing: 0.005em; }
+  .t-label { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .t-caption { font-size: 11px; font-weight: 500; letter-spacing: 0.04em; }
+}
+
+@layer utilities {
+  /* Skeleton shimmer — #24262e base with #2d3040 sweep */
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background-color: #24262e;
+    border-radius: 0.75rem;
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(45, 48, 64, 0.9) 50%,
+      transparent 100%
+    );
+    animation: jp-shimmer 1.5s linear infinite;
+  }
+  @keyframes jp-shimmer {
+    100% { transform: translateX(100%); }
+  }
+
+  /* Page transition primitives */
+  .page-enter {
+    animation: jp-page-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes jp-page-in {
+    from { opacity: 0; transform: translateX(24px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  /* Tap micro-interaction — apply to interactive cards */
+  .tap-scale { transition: transform 120ms ease-out; }
+  .tap-scale:active { transform: scale(0.96); }
+
+  /* Focus ring (WCAG-visible) */
+  .focus-ring:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+
+  /* Radar sweep for "searching for agent" */
+  .radar-ping {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    border: 2px solid var(--primary);
+    opacity: 0;
+    animation: jp-radar 2s ease-out infinite;
+  }
+  @keyframes jp-radar {
+    0%   { transform: scale(0.4); opacity: 0.8; }
+    100% { transform: scale(1.4); opacity: 0; }
+  }
+}
+
+/* Reduced motion — disable all of the above */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
